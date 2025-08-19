@@ -55,4 +55,4 @@
                                        :stroke-width "4"
                                        :fill "none"
                                        :stroke "black"
-                                       :d "M0,0, 80 100,120"})))))
+                                       :d "M 150,100 243,100"})))))
