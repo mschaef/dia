@@ -5,7 +5,7 @@ Clojure code.
 
 ## License
 
-Copyright © 2015 East Coast Toolworks, LLC
+Copyright © 2025 East Coast Toolworks, LLC
 
 Distributed under the Eclipse Public License either version 1.0 or (at
 your option) any later version.
