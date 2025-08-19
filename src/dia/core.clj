@@ -39,4 +39,20 @@
   (spit "box.svg"
         (xml/indent-str
          (diagram 500 500
-                  (labeled-box 50 50 100 100 "Hi")))))
+                  (xml/element "defs" {}
+                               (xml/element "marker" {:id "head"
+                                                      :orient "auto"
+                                                      :markerWidth "3"
+                                                      :markerHeight "4"
+                                                      :refX "0.1"
+                                                      :refY "2"}
+                                            (xml/element "path" {:d "M0,0 V4 L2,2 Z"
+                                                                 :fill "black"})))
+                  (labeled-box 50 50 100 100 "Box A")
+                  (labeled-box 250 50 100 100 "Box B")
+                  (xml/element "path" {:id "arrow-line"
+                                       :marker-end "url(#head)"
+                                       :stroke-width "4"
+                                       :fill "none"
+                                       :stroke "black"
+                                       :d "M0,0, 80 100,120"})))))
