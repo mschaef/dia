@@ -7,39 +7,38 @@
 (def text-style "white-space: pre; fill: rgb(51, 51, 51); font-family: Arial, sans-serif; font-size: 14px;")
 
 (defn- standard-svg-defs []
-  (xml/element "defs" {}
-               (xml/element "marker" {:id "head"
-                                      :orient "auto"
-                                      :markerWidth "3"
-                                      :markerHeight "4"
-                                      :refX "0.1"
-                                      :refY "2"}
-                            (xml/element "path" {:d "M0,0 V4 L2,2 Z"
-                                                 :fill "black"}))))
+  [:defs {}
+   [:marker {:id "head"
+             :orient "auto"
+             :markerWidth "3"
+             :markerHeight "4"
+             :refX "0.1"
+             :refY "2"}
+    [:path {:d "M0,0 V4 L2,2 Z"
+            :fill "black"}]]])
 
 (defn- diagram [w h & content]
-  (xml/element "svg" {:xmlns "http://www.w3.org/2000/svg"
-                      :viewbox (str "0 0 " w " " h)}
-               (standard-svg-defs)
-               content))
+  [:svg {:xmlns "http://www.w3.org/2000/svg"
+         :viewbox (str "0 0 " w " " h)}
+   (standard-svg-defs)
+   content])
 
 (defn- group [& contents]
-  (xml/element "g" {} contents))
+  [:g {} contents])
 
 (defn- box [x y w h]
-  (xml/element "rect" {:x x
-                       :y y
-                       :width w
-                       :height h
-                       :style box-style}))
+  [:rect {:x x
+          :y y
+          :width w
+          :height h
+          :style box-style}])
 
 (defn- text [x y content]
-  (xml/element "text"
-               {:style text-style
-                :text-anchor "middle"
-                :x x
-                :y y}
-               content))
+  [:text {:style text-style
+          :text-anchor "middle"
+          :x x
+          :y y}
+   content])
 
 (defn- labeled-box [x y w h label]
   (group
@@ -49,15 +48,15 @@
          label)))
 
 (defn- arrow-to [fx fy tx ty]
-  (xml/element "path" {:id "arrow-line"
-                       :marker-end "url(#head)"
-                       :stroke-width "4"
-                       :fill "none"
-                       :stroke "black"
-                       :d (str "M " fx "," fy " " tx ", " ty)}))
+  [:path {:id "arrow-line"
+          :marker-end "url(#head)"
+          :stroke-width "4"
+          :fill "none"
+          :stroke "black"
+          :d (str "M " fx "," fy " " tx ", " ty)}])
 
 (defn- generate-xml [filename xml]
-  (spit filename (xml/indent-str xml)))
+  (spit filename (xml/indent-str (xml/sexp-as-element xml))))
 
 (defn -main
   "I don't do a whole lot ... yet."
